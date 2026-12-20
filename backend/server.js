@@ -5,7 +5,9 @@ import ai_router from "./routes/code_review_routes.js";
 //config();
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: 'https://your-frontend-name.onrender.com'
+}));
 
 app.use(express.json());
 app.use('/api', ai_router);
