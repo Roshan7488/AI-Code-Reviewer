@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
-import axios from 'axios'
+import API from './config/api';
 
 
 const KEYWORDS =
@@ -367,7 +367,7 @@ const App = () => {
   async function reviewCode() {
     try {
       setLoading(true)
-      const response = await axios.post('http://localhost:3000/api/code-review', { code })
+      const response = await API.post('/api/code-review', { code })
       setReview(response.data.review)
     } catch (error) {
       setReview('Failed to fetch review')
